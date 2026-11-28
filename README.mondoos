@@ -12,6 +12,7 @@ kernel/configs/mondoos-hardening.config    durcissement (lockdown, SELinux, sign
 kernel/configs/mondoos-performance.config  ordonnancement, I/O, reseau
 kernel/configs/mondoos-system.config       pilotes et fonctions du systeme complet (UEFI, KMS, son, USB...)
 kernel/configs/mondoos-rt.config           surcouche temps reel (variante rt)
+kernel/configs/mondoos-hardware.config     couverture materielle (Wi-Fi, Ethernet, stockage, GPU, Hyper-V/VMware/VirtualBox, portables)
 
 La reference de ces fragments est le depot baysiva/MondoOS (kernel/configs/),
 qui verifie a chaque build que cette branche contient les memes fichiers.
@@ -19,7 +20,7 @@ qui verifie a chaque build que cette branche contient les memes fichiers.
 Compilation manuelle
 --------------------
   make x86_64_defconfig
-  make mondoos-base.config mondoos-hardening.config \
+  make mondoos-base.config mondoos-hardening.config mondoos-hardware.config \
        mondoos-performance.config mondoos-system.config
   ./scripts/config --set-str LOCALVERSION -mondoos-generic --disable LOCALVERSION_AUTO
   make olddefconfig && make -j$(nproc) bzImage modules
