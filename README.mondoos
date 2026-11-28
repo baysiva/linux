@@ -1,0 +1,28 @@
+Noyau MondoOS (BAYSIVA)
+=======================
+
+Branche mondoos/6.18 : noyau Linux stable 6.18.65 (tag v6.18.65 de
+l'arbre stable de Greg Kroah-Hartman, identique au tarball kernel.org
+signe GPG) + les ajouts MondoOS.
+
+Ajouts MondoOS
+--------------
+kernel/configs/mondoos-base.config         socle (systemd, cgroups v2, namespaces, erofs, dm-verity, TPM2)
+kernel/configs/mondoos-hardening.config    durcissement (lockdown, SELinux, signature des modules, CFI...)
+kernel/configs/mondoos-performance.config  ordonnancement, I/O, reseau
+kernel/configs/mondoos-system.config       pilotes et fonctions du systeme complet (UEFI, KMS, son, USB...)
+kernel/configs/mondoos-rt.config           surcouche temps reel (variante rt)
+
+La reference de ces fragments est le depot baysiva/MondoOS (kernel/configs/),
+qui verifie a chaque build que cette branche contient les memes fichiers.
+
+Compilation manuelle
+--------------------
+  make x86_64_defconfig
+  make mondoos-base.config mondoos-hardening.config \
+       mondoos-performance.config mondoos-system.config
+  ./scripts/config --set-str LOCALVERSION -mondoos-generic --disable LOCALVERSION_AUTO
+  make olddefconfig && make -j$(nproc) bzImage modules
+
+Compilation officielle : ./scripts/build-kernel.sh generic dans baysiva/MondoOS
+(environnement reproductible, verification de chaque option, analyse d'architecture).
