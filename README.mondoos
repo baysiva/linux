@@ -14,6 +14,10 @@ kernel/configs/mondoos-system.config       pilotes et fonctions du systeme compl
 kernel/configs/mondoos-rt.config           surcouche temps reel (variante rt)
 kernel/configs/mondoos-hardware.config     couverture materielle (Wi-Fi, Ethernet, stockage, GPU, Hyper-V/VMware/VirtualBox, portables)
 
+kernel/mondoos.c (CONFIG_MONDOOS)          etat de la plateforme en lecture seule dans /sys/kernel/mondoos/ :
+                                           abi, release, secure_boot, module_sig_enforced, init_on_alloc,
+                                           init_on_free, tainted, integrity ("ok" ou "degraded: <raisons>")
+
 La reference de ces fragments est le depot baysiva/MondoOS (kernel/configs/),
 qui verifie a chaque build que cette branche contient les memes fichiers.
 

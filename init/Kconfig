@@ -256,6 +256,18 @@ config UAPI_HEADER_TEST
 	  If you are a developer or tester and want to ensure the exported
 	  headers are self-contained, say Y here. Otherwise, choose N.
 
+config MONDOOS
+	bool "MondoOS platform state in /sys/kernel/mondoos"
+	depends on SYSFS
+	default n
+	help
+	  Expose read-only MondoOS platform state in /sys/kernel/mondoos/:
+	  Secure Boot, module signature enforcement, memory initialisation,
+	  taint mask and an overall integrity verdict, for the MondoOS
+	  Center, mondoctl and the boot health check.
+
+	  If unsure, say N.
+
 config LOCALVERSION
 	string "Local version - append to kernel release"
 	help
